@@ -85,13 +85,11 @@ function App() {
           sections.forEach(section => {
             const rect = section.getBoundingClientRect();
             
-            // Apply parallax when the section is scrolling up past the viewport top
+          
             if (rect.top <= 0 && rect.bottom >= 0) {
               // Calculate progress as a percentage of the section's total height
               const progress = Math.abs(rect.top) / section.offsetHeight;
-              
-              // Only start fading/scaling in the last 25% of the section's scroll
-              // This guarantees the user can read all content in tall sections
+        
               const fadeProgress = Math.max(0, (progress - 0.75) * 4);
               const clampedProgress = Math.min(1, fadeProgress);
               
@@ -109,7 +107,7 @@ function App() {
                 section.style.opacity = 1;
               }
             } else {
-              // Reset styles when fully in view or below viewport
+        
               section.style.transform = 'none';
               section.style.opacity = 1;
             }
